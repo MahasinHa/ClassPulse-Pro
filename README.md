@@ -1,38 +1,42 @@
-# ClassPulse — KISS Classroom Teaching Tool (Ex2)
+# ClassPulse Pro — Smart Classroom Engagement & Analytics Platform
 
-**Course:** Introduction to Software Engineering (OOP / OOD — `130158`), Ariel University  
-**Author:** Mahasin Hamood (`mahasin1220@gmail.com`)  
-**Lecturer:** Prof. Boaz Ben-Moshe
+**Course:** Introduction to Software Engineering (130158) — Ariel University  
+**Base Assignment:** Ex2 (Designing a Complex System)  
+**Author:** Mahasin Hamood  
+**Live Prototype (Ex2 Baseline):** [ClassPulse Demo](https://mahasinha.github.io/ClassPulse-Ex2/demo/)
 
-**Live Demo:** https://mahasinha.github.io/ClassPulse-Ex2/demo/
+---
 
-## The Problem
-Managing a live lecture with Moodle, Zoom, Google Forms, and Excel tabs at the same time slows the class down. Attendance takes too long (or students check in for absent friends), students rarely interrupt to ask questions, Zoom's auto-summary garbles Hebrew/English terms, and grading 50+ GitHub repos by hand is slow.
+## 1. Product Vision & Overview
+**ClassPulse Pro** evolves the initial Ex2 prototype into a production-ready, end-to-end SaaS platform for university lecturers. It solves the challenge of passive large-hall lectures by combining automated computer-vision attendance tracking, real-time anonymous micro-polls (KISS), and AI-driven lecture synthesis into a single unified dashboard.
 
-## Scope & KISS Approach
-**ClassPulse** is a lightweight, phone-friendly web tool built around **KISS** — only designing what can actually be built from existing tools and demoed live in 10 minutes:
+---
 
-1. **Attendance + Photo Count (Main Feature):** Quick phone check-in using a session code (no ID# stored), compared against a person-detection count from a classroom photo, with 1-click CSV export.
-2. **Comments & Suggestions:** Live or offline student feed with anonymous posting, upvotes, and "Answered" toggle.
-3. **KISS Polls:** 15-second 1-question polls with live percentages.
-4. **ML Lecture Summary:** Short structured summary + delivery stats (WPM, clarity) instead of noisy Zoom recaps.
-5. **LLM Homework Review:** Rubric-based feedback on student GitHub repos + anonymized class median comparison.
+## 2. Product Specifications (Productization Goals)
+* **Smart CV Attendance Engine:** Automated student headcount from classroom photos using tiled/grid inference (SAHI approach) to accurately detect distant faces in large auditoriums without manual threshold tuning, paired with automatic face-blurring for student privacy.
+* **Persistent Multi-Course Backend:** Transitioning from client-side session state to a cloud database (Supabase/Firebase) supporting lecturer accounts, course management, and persistent lecture histories.
+* **Frictionless Student Access (QR Flow):** Instant QR code generation per lecture session, allowing students to submit KISS feedback and questions from mobile devices without installation.
+* **AI Lecture Synthesis & Reporting:** Automated summarization of lecture recordings/transcripts alongside student sentiment analysis, exportable as a structured **PDF Lecture Report**.
 
-**Out of Scope:** No Moodle, Zoom API, or מידע אישי integration, and no facial recognition.
+---
 
-## Repository Map (Ex2 To-Do)
-| To-Do | File | What's Inside |
-| :--- | :--- | :--- |
-| #1 Problem & Scope | `README.md` | Problem, KISS scope, and demo run steps |
-| #3 Tools Report | [`docs/01_technical_tools_report.md`](docs/01_technical_tools_report.md) | Real tests on CV, export, realtime DB, video ML, GitHub API |
-| #4 SoW | [`docs/02_sow.md`](docs/02_sow.md) | Scope, milestones, risks, acceptance criteria |
-| #5 SRS | [`docs/03_srs.md`](docs/03_srs.md) | Functional requirements, NFRs, attendance edge cases |
-| #6 Use Cases | [`docs/04_use_cases.md`](docs/04_use_cases.md) | Client stories with Happy Case & Edge Cases |
-| #7 Components | [`docs/05_software_components.md`](docs/05_software_components.md) | Modular architecture diagram & component breakdown |
-| #8 UML Diagrams | [`docs/06_class_and_sequence_diagrams.md`](docs/06_class_and_sequence_diagrams.md) | Low-level Class & Sequence diagrams (Mermaid) |
-| #9 Testing | [`docs/07_testing_strategy.md`](docs/07_testing_strategy.md) | Class-mapped unit, edge-case, CV, and demo tests |
-| #10–11 Demo | [`demo/index.html`](demo/index.html) | Self-contained demo web app (mobile + desktop) |
-| #12 Conclusion | [`docs/08_conclusion.md`](docs/08_conclusion.md) | Results and Vibe Coding vs. Compose reflection |
+## 3. Development Roadmap & Milestones (4-Week Plan)
 
-## Quick Start
-Open the [Live Demo](https://mahasinha.github.io/ClassPulse-Ex2/demo/) (or [`demo/index.html`](demo/index.html) locally) and use the top-right toggle to switch between **Lecturer View** and **Student Mobile**.
+### Milestone 1: Computer Vision Optimization & Privacy (Week 1)
+- [ ] Implement image tiling/grid slicing to improve small-face detection accuracy in large lecture halls.
+- [ ] Add automated confidence calibration to eliminate manual threshold adjustments.
+- [ ] Implement an optional **Privacy Blur** filter over detected faces post-count.
+
+### Milestone 2: Cloud Persistence & Student QR Workflow (Week 2)
+- [ ] Integrate cloud database storage for courses, lectures, attendance logs, and KISS poll responses.
+- [ ] Build a dynamic QR code generator for live lecture sessions.
+- [ ] Create a mobile-responsive student submission view linked to the active session ID.
+
+### Milestone 3: Analytics Dashboard & PDF Export (Week 3)
+- [ ] Develop historical attendance and engagement trend charts across semester weeks.
+- [ ] Build a one-click **Export Lecture Report (PDF)** generator combining attendance metrics, AI video/text summaries, and top student questions.
+
+### Milestone 4: Field Testing, Polish & Final Demo (Week 4)
+- [ ] Conduct live classroom testing at Ariel University to benchmark CV accuracy and gather real metrics.
+- [ ] Deploy the production build via GitHub Pages / cloud hosting.
+- [ ] Record a comprehensive 2-minute product walkthrough video and finalize documentation.
